@@ -67,7 +67,7 @@ template<__integer T>
 constexpr div_result<T> div_rem_away_zero(T x, T y) {
   T quotient_sign = __sgn2(x) * __sgn2(y);
   bool increment = x % y != 0;
-  return __div_rem_offset_quotient(x, y, T(increment) * quotient_sign);
+  return __div_rem_offset_quotient(x, y, T(T(increment) * quotient_sign));
 }
 
 template<__integer T>
@@ -109,7 +109,7 @@ template<__integer T>
 constexpr div_result<T> div_rem_euclid(T x, T y) {
   T quotient_sign = __sgn2(x) * __sgn2(y);
   bool increment = x % y < 0;
-  return __div_rem_offset_quotient(x, y, T(increment) * quotient_sign);
+  return __div_rem_offset_quotient(x, y, T(T(increment) * quotient_sign));
 }
 
 template<__integer T>
@@ -131,7 +131,7 @@ template<__integer T>
 constexpr div_result<T> div_rem_to_odd(T x, T y) {
   T quotient_sign = __sgn2(x) * __sgn2(y);
   bool increment = (x % y != 0) & (x / y % 2 == 0);
-  return __div_rem_offset_quotient(x, y, T(increment) * quotient_sign);
+  return __div_rem_offset_quotient(x, y, T(T(increment) * quotient_sign));
 }
 
 template<__integer T>
@@ -143,7 +143,7 @@ template<__integer T>
 constexpr div_result<T> div_rem_to_even(T x, T y) {
   T quotient_sign = __sgn2(x) * __sgn2(y);
   bool increment = (x % y != 0) & (x / y % 2 != 0);
-  return __div_rem_offset_quotient(x, y, T(increment) * quotient_sign);
+  return __div_rem_offset_quotient(x, y, T(T(increment) * quotient_sign));
 }
 
 template<__integer T>
@@ -154,10 +154,10 @@ constexpr T div_to_even(T x, T y) {
 template<__integer T>
 constexpr div_result<T> div_rem_ties_to_zero(T x, T y) {
   T quotient_sign = __sgn2(x) * __sgn2(y);
-  T abs_rem = x % y * __sgn2(x);
+  T abs_rem = T(x % y * __sgn2(x));
   T abs_half_y = y / 2 * __sgn2(y);
   bool increment = abs_rem > abs_half_y;
-  return __div_rem_offset_quotient(x, y, T(increment) * quotient_sign);
+  return __div_rem_offset_quotient(x, y, T(T(increment) * quotient_sign));
 }
 
 template<__integer T>
@@ -168,10 +168,10 @@ constexpr T div_ties_to_zero(T x, T y) {
 template<__integer T>
 constexpr div_result<T> div_rem_ties_away_zero(T x, T y) {
   T quotient_sign = __sgn2(x) * __sgn2(y);
-  T abs_rem = x % y * __sgn2(x);
+  T abs_rem = T(x % y * __sgn2(x));
   T abs_half_y = y / 2 * __sgn2(y);
   bool increment = abs_rem >= abs_half_y + T(y % 2 != 0);
-  return __div_rem_offset_quotient(x, y, T(increment) * quotient_sign);
+  return __div_rem_offset_quotient(x, y, T(T(increment) * quotient_sign));
 }
 
 template<__integer T>
@@ -182,10 +182,10 @@ constexpr T div_ties_away_zero(T x, T y) {
 template<__integer T>
 constexpr div_result<T> div_rem_ties_to_pos_inf(T x, T y) {
   T quotient_sign = __sgn2(x) * __sgn2(y);
-  T abs_rem = x % y * __sgn2(x);
+  T abs_rem = T(x % y * __sgn2(x));
   T abs_half_y = y / 2 * __sgn2(y);
   bool increment = abs_rem >= abs_half_y + T((y % 2 != 0) | (quotient_sign < 0));
-  return __div_rem_offset_quotient(x, y, T(increment) * quotient_sign);
+  return __div_rem_offset_quotient(x, y, T(T(increment) * quotient_sign));
 }
 
 template<__integer T>
@@ -196,10 +196,10 @@ constexpr T div_ties_to_pos_inf(T x, T y) {
 template<__integer T>
 constexpr div_result<T> div_rem_ties_to_neg_inf(T x, T y) {
   T quotient_sign = __sgn2(x) * __sgn2(y);
-  T abs_rem = x % y * __sgn2(x);
+  T abs_rem = T(x % y * __sgn2(x));
   T abs_half_y = y / 2 * __sgn2(y);
   bool increment = abs_rem >= abs_half_y + T((y % 2 != 0) | (quotient_sign > 0));
-  return __div_rem_offset_quotient(x, y, T(increment) * quotient_sign);
+  return __div_rem_offset_quotient(x, y, T(T(increment) * quotient_sign));
 }
 
 template<__integer T>
@@ -210,11 +210,11 @@ constexpr T div_ties_to_neg_inf(T x, T y) {
 template<__integer T>
 constexpr div_result<T> div_rem_ties_to_odd(T x, T y) {
   T quotient_sign = __sgn2(x) * __sgn2(y);
-  T abs_rem = x % y * __sgn2(x);
+  T abs_rem = T(x % y * __sgn2(x));
   T abs_half_y = y / 2 * __sgn2(y);
   T quotient = x / y;
   bool increment = abs_rem >= abs_half_y + T((y % 2 != 0) | (quotient % 2 != 0));
-  return __div_rem_offset_quotient(x, y, T(increment) * quotient_sign);
+  return __div_rem_offset_quotient(x, y, T(T(increment) * quotient_sign));
 }
 
 template<__integer T>
@@ -225,11 +225,11 @@ constexpr T div_ties_to_odd(T x, T y) {
 template<__integer T>
 constexpr div_result<T> div_rem_ties_to_even(T x, T y) {
   T quotient_sign = __sgn2(x) * __sgn2(y);
-  T abs_rem = x % y * __sgn2(x);
+  T abs_rem = T(x % y * __sgn2(x));
   T abs_half_y = y / 2 * __sgn2(y);
   T quotient = x / y;
   bool increment = abs_rem >= abs_half_y + T((y % 2 != 0) | (quotient % 2 == 0));
-  return __div_rem_offset_quotient(x, y, T(increment) * quotient_sign);
+  return __div_rem_offset_quotient(x, y, T(T(increment) * quotient_sign));
 }
 
 template<__integer T>
@@ -242,7 +242,7 @@ constexpr T mod(T x, T y) {
   if constexpr (std::is_signed_v<T>) {
     bool quotient_negative = (x ^ y) < 0;
     T rem = x % y;
-    return rem + y * T((rem != 0) & quotient_negative);
+    return T(rem + y * T((rem != 0) & quotient_negative));
   } else {
     return x % y;
   }
