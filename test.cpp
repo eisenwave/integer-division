@@ -405,10 +405,84 @@ int main() {
   RUN_TEST(unsigned, div_rem_ties_to_odd, is_valid_division_ties_to_odd);
   RUN_TEST(unsigned, div_rem_ties_to_even, is_valid_division_ties_to_even);
 
+  RUN_TEST(int8_t, div_rem_to_zero, is_valid_division_to_zero);
+  RUN_TEST(int8_t, div_rem_away_zero, is_valid_division_away_zero);
+  RUN_TEST(int8_t, div_rem_to_pos_inf, is_valid_division_to_pos_inf);
+  RUN_TEST(int8_t, div_rem_to_neg_inf, is_valid_division_to_neg_inf);
+  RUN_TEST(int8_t, div_rem_euclid, is_valid_division_euclid);
+  RUN_TEST(int8_t, div_rem_to_odd, is_valid_division_to_odd);
+  RUN_TEST(int8_t, div_rem_to_even, is_valid_division_to_even);
+
+  RUN_TEST(int8_t, div_rem_ties_to_zero, is_valid_division_ties_to_zero);
+  RUN_TEST(int8_t, div_rem_ties_away_zero, is_valid_division_ties_away_zero);
+  RUN_TEST(int8_t, div_rem_ties_to_pos_inf, is_valid_division_ties_to_pos_inf);
+  RUN_TEST(int8_t, div_rem_ties_to_neg_inf, is_valid_division_ties_to_neg_inf);
+  RUN_TEST(int8_t, div_rem_ties_to_odd, is_valid_division_ties_to_odd);
+  RUN_TEST(int8_t, div_rem_ties_to_even, is_valid_division_ties_to_even);
+
+  RUN_TEST(uint8_t, div_rem_to_zero, is_valid_division_to_zero);
+  RUN_TEST(uint8_t, div_rem_away_zero, is_valid_division_away_zero);
+  RUN_TEST(uint8_t, div_rem_to_pos_inf, is_valid_division_to_pos_inf);
+  RUN_TEST(uint8_t, div_rem_to_neg_inf, is_valid_division_to_neg_inf);
+  RUN_TEST(uint8_t, div_rem_euclid, is_valid_division_euclid);
+  RUN_TEST(uint8_t, div_rem_to_odd, is_valid_division_to_odd);
+  RUN_TEST(uint8_t, div_rem_to_even, is_valid_division_to_even);
+
+  RUN_TEST(uint8_t, div_rem_ties_to_zero, is_valid_division_ties_to_zero);
+  RUN_TEST(uint8_t, div_rem_ties_away_zero, is_valid_division_ties_away_zero);
+  RUN_TEST(uint8_t, div_rem_ties_to_pos_inf, is_valid_division_ties_to_pos_inf);
+  RUN_TEST(uint8_t, div_rem_ties_to_neg_inf, is_valid_division_ties_to_neg_inf);
+  RUN_TEST(uint8_t, div_rem_ties_to_odd, is_valid_division_ties_to_odd);
+  RUN_TEST(uint8_t, div_rem_ties_to_even, is_valid_division_ties_to_even);
+
+  RUN_TEST(short, div_rem_to_zero, is_valid_division_to_zero);
+  RUN_TEST(short, div_rem_away_zero, is_valid_division_away_zero);
+  RUN_TEST(short, div_rem_to_pos_inf, is_valid_division_to_pos_inf);
+  RUN_TEST(short, div_rem_to_neg_inf, is_valid_division_to_neg_inf);
+  RUN_TEST(short, div_rem_euclid, is_valid_division_euclid);
+  RUN_TEST(short, div_rem_to_odd, is_valid_division_to_odd);
+  RUN_TEST(short, div_rem_to_even, is_valid_division_to_even);
+
+  RUN_TEST(short, div_rem_ties_to_zero, is_valid_division_ties_to_zero);
+  RUN_TEST(short, div_rem_ties_away_zero, is_valid_division_ties_away_zero);
+  RUN_TEST(short, div_rem_ties_to_pos_inf, is_valid_division_ties_to_pos_inf);
+  RUN_TEST(short, div_rem_ties_to_neg_inf, is_valid_division_ties_to_neg_inf);
+  RUN_TEST(short, div_rem_ties_to_odd, is_valid_division_ties_to_odd);
+  RUN_TEST(short, div_rem_ties_to_even, is_valid_division_ties_to_even);
+
+  RUN_TEST(unsigned short, div_rem_to_zero, is_valid_division_to_zero);
+  RUN_TEST(unsigned short, div_rem_away_zero, is_valid_division_away_zero);
+  RUN_TEST(unsigned short, div_rem_to_pos_inf, is_valid_division_to_pos_inf);
+  RUN_TEST(unsigned short, div_rem_to_neg_inf, is_valid_division_to_neg_inf);
+  RUN_TEST(unsigned short, div_rem_euclid, is_valid_division_euclid);
+  RUN_TEST(unsigned short, div_rem_to_odd, is_valid_division_to_odd);
+  RUN_TEST(unsigned short, div_rem_to_even, is_valid_division_to_even);
+
+  RUN_TEST(unsigned short, div_rem_ties_to_zero, is_valid_division_ties_to_zero);
+  RUN_TEST(unsigned short, div_rem_ties_away_zero, is_valid_division_ties_away_zero);
+  RUN_TEST(unsigned short, div_rem_ties_to_pos_inf, is_valid_division_ties_to_pos_inf);
+  RUN_TEST(unsigned short, div_rem_ties_to_neg_inf, is_valid_division_ties_to_neg_inf);
+  RUN_TEST(unsigned short, div_rem_ties_to_odd, is_valid_division_ties_to_odd);
+  RUN_TEST(unsigned short, div_rem_ties_to_even, is_valid_division_ties_to_even);
+
   fuzz_test_mod<int>("mod<int>");
   fuzz_test_mod<unsigned>("mod<unsigned>");
   fuzz_test_euclid_projection<int>("euclid projections<int>");
   fuzz_test_euclid_projection<unsigned>("euclid projections<unsigned>");
   fuzz_test_rem_euclid<int>("rem_euclid<int>");
   fuzz_test_rem_euclid<unsigned>("rem_euclid<unsigned>");
+
+  fuzz_test_mod<int8_t>("mod<int8_t>");
+  fuzz_test_mod<uint8_t>("mod<uint8_t>");
+  fuzz_test_euclid_projection<int8_t>("euclid projections<int8_t>");
+  fuzz_test_euclid_projection<uint8_t>("euclid projections<uint8_t>");
+  fuzz_test_rem_euclid<int8_t>("rem_euclid<int8_t>");
+  fuzz_test_rem_euclid<uint8_t>("rem_euclid<uint8_t>");
+
+  fuzz_test_mod<short>("mod<short>");
+  fuzz_test_mod<unsigned short>("mod<unsigned short>");
+  fuzz_test_euclid_projection<short>("euclid projections<short>");
+  fuzz_test_euclid_projection<unsigned short>("euclid projections<unsigned short>");
+  fuzz_test_rem_euclid<short>("rem_euclid<short>");
+  fuzz_test_rem_euclid<unsigned short>("rem_euclid<unsigned short>");
 }
